@@ -90,17 +90,10 @@ nav {
 }
 
 .logo {
+    width: 120px;
+    height: auto;
     font-family: var(--heading);
     font-weight: 700;
-    font-size: 28px;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    text-decoration: none;
-}
-
-.logo span {
-    color: var(--accent);
 }
 
 nav ul {
@@ -615,7 +608,7 @@ form .btn.btn2 {
     }
 
     .logo {
-        font-size: 32px;
+        width: 140px;
     }
 
     .hero {
