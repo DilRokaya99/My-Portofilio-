@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="dilportofolio.css">
     <script src="https://kit.fontawesome.com/693ad3519f.js" crossorigin="anonymous"></script>
 </head>
@@ -13,20 +16,27 @@
     <div id="header">
         <div class="container">
             <nav>
-                <img src="images/jpg.png" class="logo">
+                <a href="#header" class="logo" aria-label="Dil Rokaya, back to top">Dil<span>.</span></a>
                 <ul id="sidemenu">
                     <li><a href="#header">Home</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <i class="fas fa-xmark" onclick="closemenu()"></i>
+                    <li class="menu-close-item">
+                        <button type="button" class="menu-btn" onclick="closemenu()" aria-label="Close menu"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                    </li>
                 </ul>
-                <i class="fas fa-bars " onclick="openmenu()"></i>
+                <button type="button" class="menu-btn menu-open" onclick="openmenu()" aria-label="Open menu" aria-controls="sidemenu"><i class="fas fa-bars" aria-hidden="true"></i></button>
             </nav>
-            <div class="header-text">
-                <p>software developer</p>
-                <h1>Hi,I'm<span>Dil</span>Rokaya</h1>
+            <div class="hero">
+                <div class="header-text">
+                    <p>software developer</p>
+                    <h1>Hi,I'm<span>Dil</span>Rokaya</h1>
+                </div>
+                <div class="hero-photo">
+                    <img src="profile.webp" alt="Dil Rokaya" width="1788" height="2304" fetchpriority="high">
+                </div>
             </div>
         </div>
     </div>
@@ -34,9 +44,10 @@
     <div id="about">
         <div class="container">
             <div class="row">
-                <div class="about-col-1"></div>
-                <img src="lol1.jpg" alt="">
-                <div class="about-col-2"></div>
+                <div class="about-col-1">
+                    <img src="profile.webp" alt="Portrait of Dil Rokaya">
+                </div>
+                <div class="about-col-2">
                 <h1 class="sub-title">About Me</h1>
                 <p>I am currently pursuing a Bachelor of Technology (B.Tech) in Computer Science and Engineering from
                     Amritsar Group
@@ -69,6 +80,7 @@
                         <li><span>2020-2022</span><br>computer science diploma</li>
                         <li><span>2022-present</span><b>bachler running</b></li>
                     </ul>
+                </div>
                 </div>
             </div>
         </div>
@@ -108,7 +120,7 @@
             <h1 class="sub-title">My work</h1>
             <div class="work-list">
                 <div class="work">
-                    <img src="dil.jpg">
+                    <img src="dil.jpg" alt="Calculator app screenshot">
                     <div class="layer">
                         <h3><b>calculator</b></h3>
                         <p>download it from playstore</p>
@@ -116,7 +128,7 @@
                     </div>
                 </div>
                 <div class="work">
-                    <img src="dil.jpg">
+                    <img src="dil.jpg" alt="Quiz app screenshot">
                     <div class="layer">
                         <h3><b>Quize</b></h3>
                         <p>dowload it from playstore</p>
@@ -124,7 +136,7 @@
                     </div>
                 </div>
                 <div class="work">
-                    <img src="dil.jpg">
+                    <img src="dil.jpg" alt="Watch app screenshot">
                     <div class="layer">
                         <h3><b>Watch</b></h3>
                         <p>dowload it from playstore</p>
@@ -195,7 +207,10 @@
             sidemenu.style.right = "0";
         }
         function closemenu() {
-            sidemenu.style.right = "-200px";
+            sidemenu.style.right = "";
+        }
+        for (const link of sidemenu.querySelectorAll("a")) {
+            link.addEventListener("click", closemenu);
         }
     </script>
     <script>
