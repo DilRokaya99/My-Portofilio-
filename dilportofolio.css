@@ -147,9 +147,31 @@ nav ul li a:focus-visible::after {
     display: none;
 }
 
-.header-text {
+.hero {
     margin-block: auto;
-    padding-bottom: 10vh;
+    padding-block: 24px 10vh;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.hero-photo {
+    flex-shrink: 0;
+    width: min(60vw, 240px);
+    border-radius: 20px;
+    padding: 6px;
+    background: var(--accent);
+}
+
+.hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 14px;
+    background: var(--surface);
 }
 
 .header-text p {
@@ -587,6 +609,22 @@ form .btn.btn2 {
 
     .logo {
         width: 140px;
+    }
+
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+    }
+
+    .hero .header-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hero-photo {
+        width: clamp(220px, 26vw, 320px);
     }
 }
 
